@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 8</title>
+</head>
+<body>
+
+<script>
+    function getTerritory(board, x, y) {
+        let height = board.length;
+        let width = board[0].length;
+
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            throw new Error("Invalid coordinate");
+        }
+
+        if (board[y][x] !== " ") {
+            return { owner: "NONE", territory: [] };
+        }
+
+        let visited = new Set();
+        let territory = [];
+        let owners = new Set();
+
+        function search(x, y) {
+            if (x < 0 || x >= width || y < 0 || y >= height) {
+                return;
+            }
+
+            let key = x + "," + y;
+
+            if (visited.has(key)) {
+                return;
+            }
+
+            visited.add(key);
+
+            if (board[y][x] !== " ") {
+                owners.add(board[y][x]);
+                return;
+            }
+
+            territory.push([x, y]);
+
+            search(x + 1, y);
+            search(x - 1, y);
+            search(x, y + 1);
+            search(x, y - 1);
+        }
+
+        search(x, y);
+
+        let owner = "NONE";
+
+        if (owners.size === 1) {
+            owner = owners.has("B") ? "BLACK" : "WHITE";
+        }
+
+        return { owner, territory };
+    }
+
+    function getTerritories(board) {
+        let result = {
+            BLACK: [],
+            WHITE: [],
+            NONE: []
+        };
+
+        let visited = new Set();
+
+        for (let y = 0; y < board.length; y++) {
+            for (let x = 0; x < board[y].length; x++) {
+                if (board[y][x] !== " " || visited.has(x + "," + y)) {
+                    continue;
+                }
+
+                let area = getTerritory(board, x, y);
+
+                for (let point of area.territory) {
+                    visited.add(point.join(","));
+                    result[area.owner].push(point);
+                }
+            }
+        }
+
+        return result;
+    }
+
+    let board = [
+        "BBBBB",
+        "B  BB",
+        "BBBBB",
+        "WWWWW",
+        "W   W",
+        "WWWWW"
+    ];
+
+    let territories = getTerritories(board);
+
+    console.log("Територія чорних:", territories.BLACK);
+    console.log("Територія білих:", territories.WHITE);
+    console.log("Нейтральна територія:", territories.NONE);
+
+    console.log("Очки чорних:", territories.BLACK.length);
+    console.log("Очки білих:", territories.WHITE.length);
+
+    console.log(getTerritory(board, 1, 1));
+</script>
+
+</body>
+</html>

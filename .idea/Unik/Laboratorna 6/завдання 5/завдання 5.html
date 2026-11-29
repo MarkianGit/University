@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 5</title>
+</head>
+<body>
+
+<script>
+    class ComplexNumber {
+        constructor(a, b) {
+            this.a = a;
+            this.b = b;
+        }
+
+        add(other) {
+            return new ComplexNumber(
+                this.a + other.a,
+                this.b + other.b
+            );
+        }
+
+        subtract(other) {
+            return new ComplexNumber(
+                this.a - other.a,
+                this.b - other.b
+            );
+        }
+
+        multiply(other) {
+            return new ComplexNumber(
+                this.a * other.a - this.b * other.b,
+                this.b * other.a + this.a * other.b
+            );
+        }
+
+        divide(other) {
+            let denominator = other.a ** 2 + other.b ** 2;
+
+            return new ComplexNumber(
+                (this.a * other.a + this.b * other.b) / denominator,
+                (this.b * other.a - this.a * other.b) / denominator
+            );
+        }
+
+        conjugate() {
+            return new ComplexNumber(this.a, -this.b);
+        }
+
+        abs() {
+            return Math.sqrt(this.a ** 2 + this.b ** 2);
+        }
+
+        exp() {
+            return new ComplexNumber(
+                Math.exp(this.a) * Math.cos(this.b),
+                Math.exp(this.a) * Math.sin(this.b)
+            );
+        }
+    }
+
+    let z1 = new ComplexNumber(3, 4);
+    let z2 = new ComplexNumber(1, 2);
+
+    console.log("Додавання:", z1.add(z2));
+    console.log("Віднімання:", z1.subtract(z2));
+    console.log("Множення:", z1.multiply(z2));
+    console.log("Ділення:", z1.divide(z2));
+    console.log("Спряжене число:", z1.conjugate());
+    console.log("Модуль:", z1.abs());
+    console.log("Експонента:", z1.exp());
+</script>
+
+</body>
+</html>

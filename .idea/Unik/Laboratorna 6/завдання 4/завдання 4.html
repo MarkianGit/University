@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 4</title>
+</head>
+<body>
+
+<script>
+    const nouns = [
+        "the house that Jack built",
+        "the malt",
+        "the rat",
+        "the cat",
+        "the dog",
+        "the cow with the crumpled horn",
+        "the maiden all forlorn",
+        "the man all tattered and torn",
+        "the priest all shaven and shorn",
+        "the rooster that crowed in the morn",
+        "the farmer sowing his corn",
+        "the horse and the hound and the horn"
+    ];
+
+    const actions = [
+        "that lay in",
+        "that ate",
+        "that killed",
+        "that worried",
+        "that tossed",
+        "that milked",
+        "that kissed",
+        "that married",
+        "that woke",
+        "that kept",
+        "that belonged to"
+    ];
+
+    function verse(number) {
+        let result = "This is " + nouns[number - 1];
+
+        for (let i = number - 2; i >= 0; i--) {
+            result += "\n" + actions[i] + " " + nouns[i];
+        }
+
+        return result + ".";
+    }
+
+    function recite(start, end) {
+        let result = [];
+
+        for (let i = start; i <= end; i++) {
+            result.push(verse(i));
+        }
+
+        return result.join("\n\n");
+    }
+
+    console.log(recite(1, 12));
+</script>
+
+</body>
+</html>

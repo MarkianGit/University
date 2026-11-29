@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 1</title>
+</head>
+<body>
+
+<script>
+    function encode(numbers) {
+        let result = [];
+
+        for (let number of numbers) {
+            let bytes = [];
+
+            bytes.push(number & 0x7F);
+            number >>>= 7;
+
+            while (number > 0) {
+                bytes.push((number & 0x7F) | 0x80);
+                number >>>= 7;
+            }
+
+            bytes.reverse();
+            result.push(...bytes);
+        }
+
+        return result;
+    }
+
+    function decode(bytes) {
+        let result = [];
+        let value = 0;
+        let incomplete = false;
+
+        for (let byte of bytes) {
+            value = ((value << 7) | (byte & 0x7F)) >>> 0;
+
+            incomplete = (byte & 0x80) !== 0;
+
+            if (!incomplete) {
+                result.push(value);
+                value = 0;
+            }
+        }
+
+        if (incomplete) {
+            throw new Error("Incomplete sequence");
+        }
+
+        return result;
+    }
+
+    let numbers = [0, 64, 127, 128, 8192];
+
+    let encoded = encode(numbers);
+    let decoded = decode(encoded);
+
+    console.log("Початкові числа:", numbers);
+    console.log("Закодовані числа:", encoded);
+    console.log("Декодовані числа:", decoded);
+</script>
+
+</body>
+</html>

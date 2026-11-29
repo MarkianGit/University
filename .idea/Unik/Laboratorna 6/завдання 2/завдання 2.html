@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 2</title>
+</head>
+<body>
+
+<script>
+    function rotate(text, key) {
+        let result = "";
+
+        for (let char of text) {
+            let code = char.charCodeAt(0);
+
+            if (code >= 65 && code <= 90) {
+                result += String.fromCharCode(
+                    (code - 65 + key) % 26 + 65
+                );
+            } else if (code >= 97 && code <= 122) {
+                result += String.fromCharCode(
+                    (code - 97 + key) % 26 + 97
+                );
+            } else {
+                result += char;
+            }
+        }
+
+        return result;
+    }
+
+    console.log(rotate("omg", 5));
+    console.log(rotate("c", 0));
+    console.log(rotate("Cool", 26));
+    console.log(rotate("The quick brown fox jumps over the lazy dog.", 13));
+</script>
+
+</body>
+</html>

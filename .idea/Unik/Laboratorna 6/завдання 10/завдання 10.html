@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 10</title>
+</head>
+<body>
+
+<script>
+    class Cipher {
+        constructor(key) {
+            this.key = key || this.generateKey();
+        }
+
+        generateKey() {
+            let alphabet = "abcdefghijklmnopqrstuvwxyz";
+            let key = "";
+
+            for (let i = 0; i < 100; i++) {
+                let index = Math.floor(Math.random() * 26);
+                key += alphabet[index];
+            }
+
+            return key;
+        }
+
+        encode(text) {
+            let result = "";
+
+            for (let i = 0; i < text.length; i++) {
+                let letter = text.charCodeAt(i) - 97;
+                let shift = this.key.charCodeAt(i % this.key.length) - 97;
+
+                result += String.fromCharCode(
+                    (letter + shift) % 26 + 97
+                );
+            }
+
+            return result;
+        }
+
+        decode(text) {
+            let result = "";
+
+            for (let i = 0; i < text.length; i++) {
+                let letter = text.charCodeAt(i) - 97;
+                let shift = this.key.charCodeAt(i % this.key.length) - 97;
+
+                result += String.fromCharCode(
+                    (letter - shift + 26) % 26 + 97
+                );
+            }
+
+            return result;
+        }
+    }
+
+    let cipher = new Cipher("abcd");
+
+    let encoded = cipher.encode("hello");
+    let decoded = cipher.decode(encoded);
+
+    console.log("Ключ:", cipher.key);
+    console.log("Закодований текст:", encoded);
+    console.log("Декодований текст:", decoded);
+
+    let randomCipher = new Cipher();
+
+    console.log("Випадковий ключ:", randomCipher.key);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 6</title>
+</head>
+<body>
+
+<script>
+    function largestProduct(input, span) {
+        if (span < 0 || span > input.length) {
+            throw new Error("Invalid span");
+        }
+
+        if (!/^\d*$/.test(input)) {
+            throw new Error("Invalid input");
+        }
+
+        if (span === 0) {
+            return 1;
+        }
+
+        let maxProduct = 0;
+
+        for (let i = 0; i <= input.length - span; i++) {
+            let product = 1;
+
+            for (let j = i; j < i + span; j++) {
+                product *= Number(input[j]);
+            }
+
+            if (product > maxProduct) {
+                maxProduct = product;
+            }
+        }
+
+        return maxProduct;
+    }
+
+    console.log(largestProduct("63915", 3));
+    console.log(largestProduct("12345", 2));
+    console.log(largestProduct("123456789", 3));
+</script>
+
+</body>
+</html>
