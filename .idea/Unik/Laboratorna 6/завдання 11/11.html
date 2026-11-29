@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+<script>
+    class Forth {
+        constructor() {
+            this.stack = [];
+            this.words = new Map();
+
+            this.words.set("+", () => this.calculate((a, b) => a + b));
+            this.words.set("-", () => this.calculate((a, b) => a - b));
+            this.words.set("*", () => this.calculate((a, b) => a * b));
+
+            this.words.set("/", () => {
+                this.calculate((a, b) => {
+                    if (b === 0) {
+                        throw new Error("Division by zero");
+                    }
+
+                    return Math.trunc(a / b);
+                });
+            });
+
+            this.words.set("dup", () => {
+                this.checkStack(1);
+                this.stack.push(this.stack[this.stack.length - 1]);
+            });
+
+            this.words.set("drop", () => {
+                this.checkStack(1);
+                this.stack.pop();
+            });
+
+            this.words.set("swap", () => {
+                this.checkStack(2);
+
+                let b = this.stack.pop();
+                let a = this.stack.pop();
+
+                this.stack.push(b, a);
+            });
+
+            this.words.set("over", () => {
+                this.checkStack(2);
+                this.stack.push(this.stack[this.stack.length - 2]);
+            });
+        }
+
+        checkStack(count) {
+            if (this.stack.length < count) {
+                throw new Error("Stack underflow");
+            }
+        }
+
+        calculate(operation) {
+            this.checkStack(2);
+
+            let b = this.stack.pop();
+            let a = this.stack.pop();
+
+            this.stack.push(operation(a, b));
+        }
+
+        compile(word) {
+            if (/^-?\d+$/.test(word)) {
+                return () => this.stack.push(Number(word));
+            }
+
+            if (this.words.has(word)) {
+                return this.words.get(word);
+            }
+
+            throw new Error("Unknown word: " + word);
+        }
+
+        evaluate(input) {
+            let tokens = input.toLowerCase().trim().split(/\s+/);
+
+            if (input.trim() === "") {
+                return this.stack;
+            }
+
+            for (let i = 0; i < tokens.length; i++) {
+                let token = tokens[i];
+
+                if (token === ":") {
+                    let name = tokens[++i];
+                    let operations = [];
+
+                    if (!name || /^-?\d+$/.test(name)) {
+                        throw new Error("Invalid definition");
+                    }
+
+                    i++;
+
+                    while (i < tokens.length && tokens[i] !== ";") {
+                        operations.push(this.compile(tokens[i]));
+                        i++;
+                    }
+
+                    if (i === tokens.length) {
+                        throw new Error("Incomplete definition");
+                    }
+
+                    this.words.set(name, () => {
+                        for (let operation of operations) {
+                            operation();
+                        }
+                    });
+                } else {
+                    this.compile(token)();
+                }
+            }
+
+            return this.stack;
+        }
+    }
+
+    console.log(new Forth().evaluate("1 2 +"));
+    console.log(new Forth().evaluate("5 3 -"));
+    console.log(new Forth().evaluate("4 5 *"));
+    console.log(new Forth().evaluate("10 2 /"));
+    console.log(new Forth().evaluate("1 2 DUP"));
+    console.log(new Forth().evaluate("1 2 DROP"));
+    console.log(new Forth().evaluate("1 2 SWAP"));
+    console.log(new Forth().evaluate("1 2 OVER"));
+    console.log(new Forth().evaluate(": square dup * ; 5 square"));
+</script>
+</body>
+</html>
